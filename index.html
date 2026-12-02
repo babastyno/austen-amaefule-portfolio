@@ -116,4 +116,58 @@
 
       <div class="metrics-strip">
         <div class="metric"><strong>4 Agents</strong>Targeted oncology comparator cohort</div>
-        <div class="metric"><strong>PRR &amp; Fisher’s</strong>2&times;2 contingency disproportional
+        <div class="metric"><strong>PRR &amp; Fisher’s</strong>2&times;2 contingency disproportionality test</div>
+        <div class="metric"><strong>Live API</strong>Direct OpenFDA JSON ingestion</div>
+      </div>
+    </article>
+
+    <!-- Project 02 -->
+    <article class="project-card">
+      <div class="project-meta">
+        <div class="project-title">02. Clinical Trial Attrition &amp; Endpoint Analyzer</div>
+        <a class="btn" href="https://github.com/babastyno/clinical-trial-attrition-analyzer" target="_blank" rel="noopener">View Notebook &rarr;</a>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">ClinicalTrials.gov API v2</span>
+        <span class="tag">pandas</span>
+        <span class="tag">Plotly</span>
+        <span class="tag">Clinical Operations</span>
+      </div>
+
+      <p class="project-desc">
+        Multi-phase interventional oncology trial analysis ingesting live registry records from <strong>ClinicalTrials.gov</strong>. Quantifies completion versus early termination/withdrawal rates across <strong>Phases 1–4</strong> and classifies unstructured termination disclosures into operational failure modes (accrual bottlenecks, dose-limiting toxicity, futility, and sponsor shifts).
+      </p>
+
+      <div class="chart-controls" id="controls-p2">
+        <button class="btn active" id="btn-p2-1" onclick="switchChart('frame-p2', 'controls-p2', 'trial_phase_attrition.html', 'btn-p2-1')">Chart 1: Attrition by Phase</button>
+        <button class="btn" id="btn-p2-2" onclick="switchChart('frame-p2', 'controls-p2', 'trial_failure_drivers.html', 'btn-p2-2')">Chart 2: Root Failure Drivers</button>
+      </div>
+
+      <iframe id="frame-p2" class="chart-frame" src="trial_phase_attrition.html" title="Interactive Clinical Trial Attrition Chart"></iframe>
+
+      <div class="metrics-strip">
+        <div class="metric"><strong>Phases 1–4</strong>Cross-stage completion benchmarking</div>
+        <div class="metric"><strong>5 Categories</strong>NLP failure-mode classification</div>
+        <div class="metric"><strong>Registry v2</strong>Paginated ClinicalTrials.gov ingestion</div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>Austen Uchechukwugeme Amaefule &bull; Lagos, Nigeria</span>
+    <span>Built for Postgraduate &amp; Research Portfolio</span>
+  </footer>
+
+  <script>
+    function switchChart(frameId, controlsId, file, activeBtnId) {
+      document.getElementById(frameId).src = file;
+      const container = document.getElementById(controlsId);
+      container.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(activeBtnId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
