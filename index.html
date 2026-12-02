@@ -35,7 +35,7 @@
     .skill-box { background: var(--surface); border: 1px solid var(--border); padding: 18px; }
     .skill-box h3 { font-size: 0.92rem; margin-bottom: 6px; font-weight: 600; }
     .skill-box p { font-size: 0.88rem; color: var(--muted); }
-    .project-card { border: 1px solid var(--border); padding: 28px; margin-bottom: 28px; background: var(--bg); }
+    .project-card { border: 1px solid var(--border); padding: 28px; margin-bottom: 32px; background: var(--bg); }
     .project-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .project-title { font-size: 1.3rem; font-weight: 650; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
@@ -61,7 +61,8 @@
     </p>
     <div class="links">
       <a href="https://github.com/babastyno" target="_blank" rel="noopener">GitHub Profile</a>
-      <a href="https://github.com/babastyno/pharmacovigilance-signal-explorer" target="_blank" rel="noopener">FAERS Repository</a>
+      <a href="https://github.com/babastyno/pharmacovigilance-signal-explorer" target="_blank" rel="noopener">FAERS Repo</a>
+      <a href="https://github.com/babastyno/clinical-trial-attrition-analyzer" target="_blank" rel="noopener">Clinical Trials Repo</a>
       <a href="mailto:austenamaefule@yahoo.com">Contact</a>
     </div>
   </header>
@@ -87,6 +88,7 @@
   <section>
     <h2>Featured Data Projects</h2>
 
+    <!-- Project 01 -->
     <article class="project-card">
       <div class="project-meta">
         <div class="project-title">01. FDA FAERS Pharmacovigilance &amp; ADR Signal Explorer</div>
@@ -105,43 +107,13 @@
         Automated post-marketing drug safety pipeline querying real-world adverse event reports across four targeted oncology therapies (<strong>Enzalutamide, Abiraterone, Sorafenib, Lenvatinib</strong>). Computes normalized reporting rates and applies regulatory Evans criteria (<strong>PRR &ge; 2.0</strong>, <strong>p &lt; 0.05</strong>) to isolate statistically disproportionate safety signals.
       </p>
 
-      <div class="chart-controls">
-        <button class="btn active" id="btn-rates" onclick="switchChart('faers_reporting_rates.html', 'btn-rates')">Chart 1: Reporting Rates (%)</button>
-        <button class="btn" id="btn-matrix" onclick="switchChart('faers_signal_matrix.html', 'btn-matrix')">Chart 2: PRR Signal Matrix</button>
+      <div class="chart-controls" id="controls-p1">
+        <button class="btn active" id="btn-p1-1" onclick="switchChart('frame-p1', 'controls-p1', 'faers_reporting_rates.html', 'btn-p1-1')">Chart 1: Reporting Rates (%)</button>
+        <button class="btn" id="btn-p1-2" onclick="switchChart('frame-p1', 'controls-p1', 'faers_signal_matrix.html', 'btn-p1-2')">Chart 2: PRR Signal Matrix</button>
       </div>
 
-      <iframe id="chart-viewer" class="chart-frame" src="faers_reporting_rates.html" title="Interactive FAERS Chart"></iframe>
+      <iframe id="frame-p1" class="chart-frame" src="faers_reporting_rates.html" title="Interactive FAERS Chart"></iframe>
 
       <div class="metrics-strip">
         <div class="metric"><strong>4 Agents</strong>Targeted oncology comparator cohort</div>
-        <div class="metric"><strong>PRR &amp; Fisher’s</strong>2&times;2 contingency disproportionality test</div>
-        <div class="metric"><strong>Live API</strong>Direct OpenFDA JSON ingestion</div>
-      </div>
-    </article>
-
-    <article class="project-card" style="background: var(--surface);">
-      <div class="project-meta">
-        <div class="project-title">02. Clinical Trial Attrition &amp; Endpoint Analyzer (In Progress)</div>
-        <span class="tag">Excel / Python</span>
-      </div>
-      <p class="project-desc" style="margin-bottom: 0;">
-        Multi-phase clinical trial completion and dropout modeling across oncology and metabolic cohorts using ClinicalTrials.gov registry data, evaluating termination drivers, enrollment bottlenecks, and phase-transition rates.
-      </p>
-    </article>
-  </section>
-
-  <footer>
-    <span>Austen Uchechukwugeme Amaefule &bull; Lagos, Nigeria</span>
-    <span>Built for Postgraduate &amp; Research Portfolio</span>
-  </footer>
-
-  <script>
-    function switchChart(file, activeBtnId) {
-      document.getElementById('chart-viewer').src = file;
-      document.querySelectorAll('.chart-controls .btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(activeBtnId).classList.add('active');
-    }
-  </script>
-
-</body>
-</html>
+        <div class="metric"><strong>PRR &amp; Fisher’s</strong>2&times;2 contingency disproportional
